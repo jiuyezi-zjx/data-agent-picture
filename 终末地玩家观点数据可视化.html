@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《明日方舟：终末地》玩家观点数据可视化</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .chart-section {
+            margin-bottom: 60px;
+        }
+        
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .chart-subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .chart-description {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f7fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            background: #f5f7fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>《明日方舟：终末地》玩家观点数据可视化</h1>
+            <p>公测周期数据分析 | 报告日期：2026-02-24</p>
+        </div>
+        
+        <div class="content">
+            <!-- 图表1：玩家观点分布变化 -->
+            <div class="chart-section">
+                <h2 class="chart-title">📊 玩家观点分布变化</h2>
+                <p class="chart-subtitle">四个阶段的正面/中立/负面观点占比</p>
+                <div id="chart1" class="chart-container"></div>
+                <div class="chart-description">
+                    <strong>数据解读：</strong>玩家观点从失望期的45%正面评价，逐步回升至恢复期的65%。负面观点从45%下降至15%，说明官方运营有效扭转了玩家情绪。中立观点逐周增加，反映社区讨论趋于理性。
+                </div>
+            </div>
+            
+            <!-- 图表2：游戏各维度评分对比 -->
+            <div class="chart-section">
+                <h2 class="chart-title">⭐ 游戏各维度评分对比</h2>
+                <p class="chart-subtitle">玩家评价最高和最低的维度</p>
+                <div id="chart2" class="chart-container"></div>
+                <div class="chart-description">
+                    <strong>数据解读：</strong>美术设计(8.5分)和战斗系统(7.5分)获得玩家最高认可。而付费友好度(4.0分)和新手友好度(5.0分)是主要吐槽点，也是官方需要重点优化的方向。
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>数据来源：Steam、TapTap、NGA论坛、B站、微博 | 更新时间：2026-02-24</p>
+        </div>
+    </div>
+    
+    <script>
+        // 初始化图表1：玩家观点分布变化
+        const chart1 = echarts.init(document.getElementById('chart1'));
+        const option1 = {
+            title: {
+                text: '',
+                left: 'center'
+            },
+            tooltip: {
+                trigger: 'axis',
+                formatter: function(params) {
+                    var result = params[0].name + '<br/>';
+                    params.forEach(function(param) {
+                        result += param.marker + param.seriesName + ': ' + param.value + '%<br/>';
+                    });
+                    return result;
+                }
+            },
+            legend: {
+                bottom: 10,
+                data: ["正面观点", "中立观点", "负面观点"]
+            },
+            grid: {
+                left: "3%",
+                right: "4%",
+                bottom: "15%",
+                containLabel: true
+            },
+            xAxis: {
+                type: "category",
+                data: ["第一阶段\n(1.22-1.29)", "第二阶段\n(1.30-2.10)", "第三阶段\n(2.11-2.20)", "第四阶段\n(2.21-2.24)"]
+            },
+            yAxis: {
+                type: "value",
+                name: "占比(%)",
+                axisLabel: {
+                    formatter: "{value}%"
+                }
+            },
+            series: [
+                {
+                    name: "正面观点",
+                    type: "bar",
+                    stack: "total",
+                    data: [85, 45, 60, 65],
+                    itemStyle: {
+                        color: '#52c41a'
+                    }
+                },
+                {
+                    name: "中立观点",
+                    type: "bar",
+                    stack: "total",
+                    data: [10, 10, 15, 20],
+                    itemStyle: {
+                        color: '#faad14'
+                    }
+                },
+                {
+                    name: "负面观点",
+                    type: "bar",
+                    stack: "total",
+                    data: [5, 45, 25, 15],
+                    itemStyle: {
+                        color: '#f5222d'
+                    }
+                }
+            ]
+        };
+        chart1.setOption(option1);
+        
+        // 初始化图表2：游戏各维度评分对比
+        const chart2 = echarts.init(document.getElementById('chart2'));
+        const option2 = {
+            title: {
+                text: '',
+                left: 'center'
+            },
+            tooltip: {
+                trigger: "axis",
+                formatter: "{b}: {c}分"
+            },
+            legend: {
+                bottom: 10
+            },
+            grid: {
+                left: "3%",
+                right: "4%",
+                bottom: "15%",
+                containLabel: true
+            },
+            xAxis: {
+                type: "category",
+                data: ["画质与美术", "战斗系统", "世界观", "性能优化", "基建系统", "剧情", "新手友好度", "付费友好度"],
+                axisLabel: {
+                    rotate: 45
+                }
+            },
+            yAxis: {
+                type: "value",
+                name: "评分",
+                min: 0,
+                max: 10,
+                axisLabel: {
+                    formatter: "{value}分"
+                }
+            },
+            series: [
+                {
+                    name: "评分",
+                    type: "bar",
+                    data: [8.5, 7.5, 7.0, 6.5, 6.0, 7.0, 5.0, 4.0],
+                    itemStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: '#667eea' },
+                            { offset: 1, color: '#764ba2' }
+                        ])
+                    },
+                    label: {
+                        show: true,
+                        position: "top",
+                        formatter: "{c}"
+                    }
+                }
+            ]
+        };
+        chart2.setOption(option2);
+        
+        // 响应式处理
+        window.addEventListener('resize', function() {
+            chart1.resize();
+            chart2.resize();
+        });
+    </script>
+</body>
+</html>
